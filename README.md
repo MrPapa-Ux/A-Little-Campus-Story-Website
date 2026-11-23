@@ -6,7 +6,7 @@ Landing page ringan dengan ilustrasi dan ikon dari proyek Unity. Seluruh file we
 
 Isi `apk` dan `story` di `dist/config.js` dengan tautan HTTPS yang sudah bisa dibuka pengunjung. Tautan kosong menampilkan informasi “Segera hadir” saat tombol ditekan. Tidak ada tautan contoh yang menyamar sebagai unduhan nyata.
 
-Folder Google Drive adalah tujuan utama tombol Unduh. APK juga tersedia pada halaman GitHub Releases di repositori aset. Saat mengganti APK GitHub, perbarui tautan rilis, versi, ukuran, tanggal, dan checksum di halaman unduhan.
+Folder Google Drive adalah tujuan utama tombol Unduh. Nama pengembang yang ditampilkan adalah Chipppz. Tautan cerita menggunakan https://www.wattpad.com/story/419725182-a-little-campus-story. GitHub dicantumkan dalam penulisan penelitian, bukan sebagai tombol pada website.
 
 ## Vercel
 
@@ -14,7 +14,7 @@ Folder Google Drive adalah tujuan utama tombol Unduh. APK juga tersedia pada hal
 2. Framework: **Other**. Build Command dan Install Command: kosong. Output Directory: **dist**. Pengaturan juga tersedia di `vercel.json`.
 3. Deploy. Jika memakai repository tersendiri, gunakan root repository sebagai Root Directory.
 
-Tombol Unduh membuka folder Google Drive. Tautan APK di GitHub membuka halaman rilis yang tetap dapat dikunjungi untuk membaca catatan build atau memilih berkas. Tautan utama dan tautan cerita tetap berfungsi tanpa JavaScript.
+Tombol Unduh membuka folder Google Drive. Tautan GitHub tidak ditampilkan pada website; referensi repositori dicantumkan dalam penulisan penelitian. Tautan utama dan tautan cerita tetap berfungsi tanpa JavaScript.
 
 ## Preview lokal
 
