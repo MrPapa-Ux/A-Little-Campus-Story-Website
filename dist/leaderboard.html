@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papan Peringkat | A Little Campus Story</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <script src="leaderboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">A Little Campus Story</a>
+    <a href="index.html#akses" class="nav-download">Unduh Game ↓</a>
+  </header>
+  <main class="rank-page">
+    <div class="rank-hero">
+      <img src="assets/taman-unklab.webp" alt="">
+      <h1>Papan Peringkat</h1>
+    </div>
+    <section class="rank-paper" aria-label="Daftar skor">
+      <div class="rank-switch" aria-label="Kategori">
+        <button type="button" data-category="speedrun" aria-pressed="true">Speedrun</button>
+        <button type="button" data-category="completion" aria-pressed="false">100% Completion</button>
+      </div>
+      <p id="rank-rule"></p>
+      <p id="rank-preview" class="rank-note">Pratinjau · Waktu di bawah adalah contoh.</p>
+      <table>
+        <thead><tr><th scope="col">Posisi</th><th scope="col">Pemain</th><th scope="col">Waktu</th></tr></thead>
+        <tbody id="rank-rows"></tbody>
+      </table>
+    </section>
+    <section class="rank-paper" aria-labelledby="komentar">
+      <h2 id="komentar">Komentar Pemain</h2>
+      <p id="review-empty">Belum ada komentar yang disetujui.</p>
+      <ul id="rank-reviews"></ul>
+    </section>
+  </main>
+</body>
+</html>

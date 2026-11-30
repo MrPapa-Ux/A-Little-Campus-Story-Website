@@ -18,6 +18,17 @@ Tombol Unduh membuka folder Google Drive. Tautan GitHub tidak ditampilkan pada w
 
 ## Preview lokal
 
+`dist/leaderboard.html` menampilkan dua kategori dengan data contoh saat dibuka
+tanpa backend. Di Vercel, halaman akan memuat skor dari `GET /api/leaderboard`.
+Tambahkan `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` sebagai variabel
+server di proyek Vercel. Setelah deployment siap, isi
+`Assets/Resources/AlamatLeaderboard.txt` pada proyek Unity dengan URL HTTPS
+endpoint tersebut, lalu build ulang APK.
+
+Endpoint menyimpan waktu terbaik per nama dan kategori. Skor berasal dari
+laporan perangkat pemain, sehingga belum merupakan hasil yang diverifikasi
+server secara independen. Komentar publik tetap memakai daftar yang disetujui.
+
 Buka `preview.html` di browser untuk melihat layout tanpa server: salinan mandiri ini memuat gambar, gaya, dan interaksi dalam satu file. File untuk deployment tetap berada di `dist`; setelah mengubah source, preview mandiri perlu diperbarui.
 
 Alternatifnya, jalankan static server dari folder `dist` atau buka `dist/index.html` langsung di browser. Tidak perlu plugin VS Code maupun package tambahan.

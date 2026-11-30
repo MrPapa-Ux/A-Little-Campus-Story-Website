@@ -1,0 +1,16 @@
+.rank-page{width:min(960px,90%);margin:36px auto 64px}
+.rank-hero,.rank-paper{border:1.5px solid var(--ink);border-radius:7px 10px 5px 9px;box-shadow:4px 4px var(--ink);overflow:hidden}
+.rank-hero{background:#f1e9d3}
+.rank-hero img{width:100%;height:clamp(140px,24vw,224px);object-fit:cover}
+.rank-hero h1,.rank-paper h2,.rank-switch button{font-family:var(--hand)}
+.rank-hero h1{margin:10px 24px;font-size:clamp(29px,5vw,46px)}
+.rank-paper{background:#faf6e9;margin-top:24px;padding:clamp(14px,4vw,28px)}
+.rank-switch{display:flex;gap:8px;flex-wrap:wrap}
+.rank-switch button{border:1px solid var(--ink);border-radius:5px;background:#fff8ef;padding:7px 15px;cursor:pointer}
+.rank-switch button[aria-pressed=true]{background:var(--orange);font-weight:700}
+.rank-note{color:var(--muted);font-size:.85rem}
+.rank-paper h2{margin:0}
+.rank-paper table{width:100%;border-collapse:collapse;text-align:left}
+.rank-paper th,.rank-paper td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.rank-paper th:first-child{width:80px}
+.rank-paper th:last-child,.rank-paper td:last-child{text-align:right;font-variant-numeric:tabular-nums}
