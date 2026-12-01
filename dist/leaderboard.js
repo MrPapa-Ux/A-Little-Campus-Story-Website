@@ -24,8 +24,8 @@ const rows = document.querySelector("#rank-rows");
 let kategoriAktif = "speedrun";
 let dataOnline = null;
 let gagalMuat = false;
-const format = ms => [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60]
-  .map(n => String(n).padStart(2, "0")).join(":") + "." + String(ms % 1000).padStart(3, "0");
+const format = (ms, precise) => [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60]
+  .map(n => String(n).padStart(2, "0")).join(":") + (precise ? "." + String(ms % 1000).padStart(3, "0") : "");
 
 function show(category) {
   kategoriAktif = category;
@@ -36,12 +36,13 @@ function show(category) {
     ? "Skor dari game belum dapat dimuat." : dataOnline === null && location.protocol !== "file:"
       ? "Memuat skor dari game..." : "";
   document.querySelector("#rank-preview").hidden = !samples;
+  document.querySelector("#rank-manual-note").hidden = manual.length === 0;
   document.querySelector("#rank-rule").textContent = rules[category];
   buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
   rows.replaceChildren();
   if (!list.length) {
     const empty = rows.insertRow().insertCell();
-    empty.colSpan = 4;
+    empty.colSpan = 3;
     empty.textContent = gagalMuat ? "Papan peringkat belum tersedia. Coba muat ulang."
       : dataOnline === null ? "Memuat skor..." : "Belum ada skor yang dikirim untuk kategori ini.";
   }
@@ -52,8 +53,7 @@ function show(category) {
     label.textContent = name;
     if (manual && developer) label.className = "rank-developer";
     row.insertCell().append(label);
-    row.insertCell().textContent = manual ? "Catatan manual" : samples ? "Contoh" : "Dari game";
-    row.insertCell().textContent = format(ms);
+    row.insertCell().textContent = format(ms, !manual);
   });
 }
 
