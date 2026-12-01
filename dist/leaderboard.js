@@ -8,7 +8,7 @@ const approved = {
     { name: "Developer", ms: 431000, developer: true },
     { name: "Fael", ms: 614000 }
   ],
-  completion: [{ name: "Developer", ms: 3420000, developer: true }],
+  completion: [{ name: "Developer", ms: 3422000, developer: true }],
   comments: []
 };
 const preview = {
