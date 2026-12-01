@@ -9,7 +9,10 @@ const approved = {
     { name: "Fael", ms: 614000 }
   ],
   completion: [{ name: "Developer", ms: 3422000, developer: true }],
-  comments: []
+  comments: [
+    { name: "Fael", text: "Test" },
+    { name: "Developer", text: "Hai, ini Developer!", developer: true }
+  ]
 };
 const preview = {
   speedrun: [{ name: "Pemain A", ms: 522315 }, { name: "Pemain B", ms: 552081 }, { name: "Pemain C", ms: 601407 }],
@@ -57,12 +60,51 @@ function show(category) {
   });
 }
 
-for (const comment of approved.comments) {
+const reviews = document.querySelector("#rank-reviews");
+const reviewItems = approved.comments.map(comment => {
   const item = document.createElement("li");
-  item.textContent = comment;
-  document.querySelector("#rank-reviews").append(item);
-}
+  const author = document.createElement("strong");
+  author.textContent = comment.name;
+  item.append(author, " — ", comment.text);
+  if (comment.developer) item.classList.add("rank-developer");
+  reviews.append(item);
+  return item;
+});
 document.querySelector("#review-empty").hidden = approved.comments.length > 0;
+reviews.hidden = reviewItems.length === 0;
+
+if (reviewItems.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  reviews.classList.add("rank-reviews-moving");
+  let distances = [];
+  const measure = () => {
+    distances = reviewItems.map(item => ({
+      x: Math.max(0, reviews.clientWidth - item.offsetWidth - 16),
+      y: Math.max(0, reviews.clientHeight - item.offsetHeight - 16)
+    }));
+  };
+  const bounds = new ResizeObserver(measure);
+  bounds.observe(reviews);
+  reviewItems.forEach(item => bounds.observe(item));
+  measure();
+
+  const reflect = (offset, limit) => {
+    if (!limit) return 0;
+    const position = offset % (2 * limit);
+    return limit - Math.abs(limit - position);
+  };
+  const start = performance.now();
+  function bounce(now) {
+    const seconds = (now - start) / 1000;
+    reviewItems.forEach((item, index) => {
+      const { x, y } = distances[index];
+      const left = 8 + reflect(seconds * (37 + index * 9) + x * index * 0.65, x);
+      const top = 8 + reflect(seconds * (23 + index * 7) + y * index * 0.78, y);
+      item.style.transform = `translate(${left}px, ${top}px)`;
+    });
+    requestAnimationFrame(bounce);
+  }
+  requestAnimationFrame(bounce);
+}
 buttons.forEach(button => button.addEventListener("click", () => show(button.dataset.category)));
 show("speedrun");
 if (location.protocol !== "file:") {

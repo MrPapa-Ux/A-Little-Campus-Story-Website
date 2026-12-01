@@ -22,3 +22,11 @@
   75%{color:#304d9c;text-shadow:0 0 7px #a5baff}
 }
 @media(prefers-reduced-motion:reduce){.rank-developer{animation:none}}
+#rank-reviews{list-style:none;margin:12px 0 0;padding:0}
+.rank-reviews-moving{position:relative;height:180px;overflow:hidden}
+#rank-reviews li{padding:4px 8px;overflow-wrap:anywhere}
+.rank-reviews-moving li{position:absolute;top:0;left:0;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){
+  .rank-reviews-moving{height:auto}
+  .rank-reviews-moving li{position:static;transform:none!important}
+}
