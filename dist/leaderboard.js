@@ -1,7 +1,16 @@
 "use strict";
 
 // Only publish rows the owner has approved. Preview rows never represent live scores.
-const approved = { speedrun: [], completion: [], comments: [] };
+const approved = {
+  speedrun: [
+    { name: "Developer", ms: 447000, developer: true },
+    { name: "Developer", ms: 401000, developer: true },
+    { name: "Developer", ms: 431000, developer: true },
+    { name: "Fael", ms: 614000 }
+  ],
+  completion: [{ name: "Developer", ms: 3420000, developer: true }],
+  comments: []
+};
 const preview = {
   speedrun: [{ name: "Pemain A", ms: 522315 }, { name: "Pemain B", ms: 552081 }, { name: "Pemain C", ms: 601407 }],
   completion: [{ name: "Pemain A", ms: 1337415 }, { name: "Pemain B", ms: 1531209 }, { name: "Pemain C", ms: 1683612 }]
@@ -21,20 +30,30 @@ const format = ms => [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60]
 function show(category) {
   kategoriAktif = category;
   const samples = location.protocol === "file:" && approved[category].length === 0;
-  const list = dataOnline?.[category] ?? (samples ? preview[category] : approved[category]);
+  const manual = approved[category].map(entry => ({ ...entry, manual: true }));
+  const list = samples ? preview[category] : [...manual, ...(dataOnline?.[category] ?? [])];
+  document.querySelector("#rank-status").textContent = gagalMuat
+    ? "Skor dari game belum dapat dimuat." : dataOnline === null && location.protocol !== "file:"
+      ? "Memuat skor dari game..." : "";
   document.querySelector("#rank-preview").hidden = !samples;
   document.querySelector("#rank-rule").textContent = rules[category];
   buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
   rows.replaceChildren();
   if (!list.length) {
     const empty = rows.insertRow().insertCell();
-    empty.colSpan = 3;
+    empty.colSpan = 4;
     empty.textContent = gagalMuat ? "Papan peringkat belum tersedia. Coba muat ulang."
       : dataOnline === null ? "Memuat skor..." : "Belum ada skor yang dikirim untuk kategori ini.";
   }
-  [...list].sort((a, b) => a.ms - b.ms).forEach(({ name, ms }, index) => {
+  [...list].sort((a, b) => a.ms - b.ms).forEach(({ name, ms, manual, developer }, index) => {
     const row = rows.insertRow();
-    [index + 1, name, format(ms)].forEach(value => { row.insertCell().textContent = value; });
+    row.insertCell().textContent = index + 1;
+    const label = document.createElement("span");
+    label.textContent = name;
+    if (manual && developer) label.className = "rank-developer";
+    row.insertCell().append(label);
+    row.insertCell().textContent = manual ? "Catatan manual" : samples ? "Contoh" : "Dari game";
+    row.insertCell().textContent = format(ms);
   });
 }
 

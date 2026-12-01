@@ -14,3 +14,11 @@
 .rank-paper th,.rank-paper td{padding:10px 8px;border-bottom:1px solid var(--line)}
 .rank-paper th:first-child{width:80px}
 .rank-paper th:last-child,.rank-paper td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rank-developer{font-weight:800;color:#8d2170;animation:rank-glow 4s linear infinite}
+@keyframes rank-glow{
+  0%,100%{color:#8d2170;text-shadow:0 0 7px #f39ad5}
+  25%{color:#a23c13;text-shadow:0 0 7px #ffc783}
+  50%{color:#1a684c;text-shadow:0 0 7px #84dbc1}
+  75%{color:#304d9c;text-shadow:0 0 7px #a5baff}
+}
+@media(prefers-reduced-motion:reduce){.rank-developer{animation:none}}
